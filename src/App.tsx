@@ -1,0 +1,61 @@
+import { Toaster } from 'react-hot-toast'
+import { useAppStore } from './stores/appStore'
+import { TitleBar } from './components/TitleBar'
+import { TabNav } from './components/TabNav'
+import { Dashboard } from './screens/Dashboard'
+import { Journal } from './screens/Journal'
+import { Insights } from './screens/Insights'
+import { Stats } from './screens/Stats'
+import { Settings } from './screens/Settings'
+import { LogSessionModal } from './screens/LogSession'
+import { EntryDetail } from './screens/EntryDetail'
+
+export function App() {
+  const { screen, showLogSession, selectedEntryId } = useAppStore()
+
+  const renderScreen = () => {
+    switch (screen) {
+      case 'dashboard': return <Dashboard />
+      case 'journal': return <Journal />
+      case 'insights': return <Insights />
+      case 'stats': return <Stats />
+      case 'settings': return <Settings />
+    }
+  }
+
+  return (
+    <div className="h-screen flex flex-col select-none overflow-hidden relative">
+      {/* Animated background */}
+      <div className="bg-horizon" />
+      <div className="bg-grain" />
+
+      {/* App content (above background) */}
+      <div className="relative z-10 flex flex-col h-full">
+        <TitleBar />
+        <TabNav />
+        <main className="flex-1 overflow-y-auto">
+          <div className="max-w-[900px] mx-auto px-8">
+            {renderScreen()}
+          </div>
+        </main>
+      </div>
+
+      {showLogSession && <LogSessionModal />}
+      {selectedEntryId && <EntryDetail />}
+      <Toaster
+        position="bottom-center"
+        toastOptions={{
+          style: {
+            background: 'rgba(14, 14, 18, 0.9)',
+            backdropFilter: 'blur(12px)',
+            color: '#fafafa',
+            border: '1px solid rgba(255,255,255,0.08)',
+            borderRadius: '10px',
+            fontSize: '13px',
+            fontWeight: 500,
+          },
+        }}
+      />
+    </div>
+  )
+}

@@ -1,46 +1,64 @@
 {
-  "name": "trading-journal",
+  "name": "rewind-by-priisma",
   "version": "1.0.0",
-  "main": "expo-router/entry",
+  "description": "Rewind by Priisma - Premium desktop trading journal for futures traders",
+  "author": "Priisma",
+  "license": "MIT",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build && electron-builder",
+    "build:vite": "tsc && vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext ts,tsx"
+  },
   "dependencies": {
-    "@expo/vector-icons": "^15.1.1",
-    "@react-native-async-storage/async-storage": "2.2.0",
-    "@react-navigation/native": "^7.3.14",
-    "@types/uuid": "^10.0.0",
-    "date-fns": "^4.4.0",
-    "expo": "~57.0.9",
-    "expo-constants": "~57.0.8",
-    "expo-font": "~57.0.1",
-    "expo-haptics": "~57.0.1",
-    "expo-image-picker": "~57.0.7",
-    "expo-linear-gradient": "~57.0.1",
-    "expo-linking": "~57.0.4",
-    "expo-notifications": "~57.0.8",
-    "expo-router": "~57.0.9",
-    "expo-secure-store": "~57.0.1",
-    "expo-splash-screen": "~57.0.5",
-    "expo-sqlite": "~57.0.1",
-    "expo-status-bar": "~57.0.1",
-    "nativewind": "^4.2.6",
-    "react": "19.2.3",
-    "react-native": "0.86.2",
-    "react-native-gesture-handler": "~2.32.0",
-    "react-native-reanimated": "4.5.1",
-    "react-native-safe-area-context": "~5.7.0",
-    "react-native-screens": "~4.26.0",
-    "react-native-svg": "15.15.4",
-    "tailwindcss": "^3.3.2",
-    "uuid": "^14.0.1"
+    "better-sqlite3": "^11.7.0",
+    "date-fns": "^4.1.0",
+    "framer-motion": "^11.18.0",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-hot-toast": "^2.4.1",
+    "recharts": "^2.15.0",
+    "uuid": "^11.0.5",
+    "zustand": "^5.0.3"
   },
   "devDependencies": {
-    "@types/react": "~19.2.2",
-    "typescript": "~6.0.3"
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/uuid": "^10.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.16",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.5",
+    "vite-plugin-electron": "^0.28.8"
   },
-  "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
-  },
-  "private": true
+  "build": {
+    "appId": "com.priisma.rewind",
+    "productName": "Rewind by Priisma",
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "public/icon.ico"
+    },
+    "mac": {
+      "target": "dmg",
+      "icon": "public/icon.icns"
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  }
 }

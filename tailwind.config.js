@@ -1,10 +1,7 @@
 /** @type {import('tailwindcss').Config} */
-module.exports = {
-  content: [
-    "./app/**/*.{js,jsx,ts,tsx}",
-    "./components/**/*.{js,jsx,ts,tsx}",
-  ],
-  presets: [require("nativewind/preset")],
+export default {
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
@@ -34,43 +31,28 @@ module.exports = {
           800: '#5b21b6',
           900: '#4c1d95',
         },
-        success: {
-          DEFAULT: '#10b981',
-          light: '#34d399',
-          dark: '#059669',
-        },
-        loss: {
-          DEFAULT: '#ef4444',
-          light: '#f87171',
-          dark: '#dc2626',
-        },
-        dark: {
+        win: '#10b981',
+        loss: '#ef4444',
+        surface: {
           DEFAULT: '#0a0a0f',
-          50: '#18181b',
-          100: '#1a1a2e',
-          200: '#16213e',
-          300: '#27272a',
+          50: '#111118',
+          100: '#18181f',
+          200: '#1e1e28',
+          300: '#27272f',
           400: '#3f3f46',
           500: '#52525b',
-          600: '#71717a',
-          700: '#a1a1aa',
-          800: '#d4d4d8',
-          900: '#e4e4e7',
         },
-        card: 'rgba(255,255,255,0.03)',
       },
       fontFamily: {
-        inter: ['Inter'],
-        'inter-bold': ['Inter-Bold'],
-        'inter-semibold': ['Inter-SemiBold'],
-        'inter-medium': ['Inter-Medium'],
-        mono: ['JetBrainsMono'],
-        'mono-bold': ['JetBrainsMono-Bold'],
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
       },
-      borderColor: {
-        card: 'rgba(255,255,255,0.08)',
+      borderRadius: {
+        xl: '0.875rem',
+        '2xl': '1rem',
+        '3xl': '1.5rem',
       },
     },
   },
   plugins: [],
-};
+}
