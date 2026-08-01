@@ -9,6 +9,7 @@ import { Stats } from './screens/Stats'
 import { Settings } from './screens/Settings'
 import { LogSessionModal } from './screens/LogSession'
 import { EntryDetail } from './screens/EntryDetail'
+import { AnimatedBackground } from './components/AnimatedBackground'
 
 export function App() {
   const { screen, showLogSession, selectedEntryId } = useAppStore()
@@ -24,12 +25,11 @@ export function App() {
   }
 
   return (
-    <div className="h-screen flex flex-col select-none overflow-hidden relative">
-      {/* Animated background */}
-      <div className="bg-horizon" />
-      <div className="bg-grain" />
+    <div className="h-screen flex flex-col select-none overflow-hidden relative" style={{ background: '#09090b' }}>
+      {/* Animated background layers */}
+      <AnimatedBackground />
 
-      {/* App content (above background) */}
+      {/* App content */}
       <div className="relative z-10 flex flex-col h-full">
         <TitleBar />
         <TabNav />
@@ -46,7 +46,7 @@ export function App() {
         position="bottom-center"
         toastOptions={{
           style: {
-            background: 'rgba(14, 14, 18, 0.9)',
+            background: 'rgba(14, 14, 18, 0.92)',
             backdropFilter: 'blur(12px)',
             color: '#fafafa',
             border: '1px solid rgba(255,255,255,0.08)',
