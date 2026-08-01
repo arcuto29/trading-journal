@@ -25,7 +25,6 @@
     "uuid": "^11.0.5",
     "zustand": "^5.0.3"
   },
-  "type": "module",
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.12",
     "@types/react": "^18.3.12",
