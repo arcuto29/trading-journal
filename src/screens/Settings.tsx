@@ -1,4 +1,4 @@
-import { Download, Shield, Info, Zap } from 'lucide-react'
+import { Download, Shield, Info, Zap, Flame, Trophy, FileText } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { getStreak, getEntryCount } from '@/lib/entries'
@@ -30,17 +30,17 @@ export function Settings() {
         className="p-5 rounded-xl border border-white/5 bg-surface-100 mb-5">
         <div className="grid grid-cols-3 gap-4 text-center">
           <div>
-            <p className="text-3xl">🔥</p>
+            <Flame size={20} className="text-amber-400" />
             <p className="text-2xl font-mono font-bold text-white mt-1">{streak.current_streak}</p>
             <p className="text-[10px] text-zinc-500 font-semibold uppercase">Current</p>
           </div>
           <div>
-            <p className="text-3xl">🏆</p>
+            <Trophy size={20} className="text-sky-400" />
             <p className="text-2xl font-mono font-bold text-white mt-1">{streak.longest_streak}</p>
             <p className="text-[10px] text-zinc-500 font-semibold uppercase">Longest</p>
           </div>
           <div>
-            <p className="text-3xl">📝</p>
+            <FileText size={20} className="text-white/40" />
             <p className="text-2xl font-mono font-bold text-white mt-1">{count}</p>
             <p className="text-[10px] text-zinc-500 font-semibold uppercase">Entries</p>
           </div>
@@ -89,7 +89,7 @@ export function Settings() {
           </div>
           <div className="p-3 rounded-lg bg-surface-100 border border-white/5">
             <p className="text-[11px] text-zinc-500 leading-relaxed">
-              🔒 Your data stays on your device. Always. No cloud. No tracking. No account needed. 
+              Your data stays on your device. Always. No cloud. No tracking. No account needed. 
               This app will never collect, transmit, or sell your data.
             </p>
           </div>

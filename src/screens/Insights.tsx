@@ -32,7 +32,9 @@ export function Insights() {
     return (
       <div className="p-6 h-full flex items-center justify-center">
         <div className="text-center max-w-sm">
-          <p className="text-5xl mb-4">🔮</p>
+          <div className="w-14 h-14 rounded-xl flex items-center justify-center mb-4" style={{ background: 'rgba(14,165,233,0.08)', border: '1px solid rgba(14,165,233,0.2)' }}>
+            <span className="text-sky-400 text-lg font-bold">AI</span>
+          </div>
           <h2 className="text-xl font-bold text-white mb-2">AI Insights Unlock at 5 Entries</h2>
           <p className="text-sm text-zinc-500 leading-relaxed mb-4">
             You have {count} entr{count === 1 ? 'y' : 'ies'}. Keep journaling and we'll discover
@@ -56,7 +58,9 @@ export function Insights() {
 
       {insights.length === 0 ? (
         <div className="text-center py-20">
-          <p className="text-4xl mb-3">🔍</p>
+          <div className="w-10 h-10 rounded-lg flex items-center justify-center mb-3" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
+            <span className="text-white/40 text-xs font-bold">...</span>
+          </div>
           <p className="text-zinc-400 font-semibold">Analyzing your data...</p>
           <p className="text-zinc-600 text-sm mt-1">Add more varied data (sleep, mood, P&L) to unlock insights.</p>
         </div>
@@ -73,14 +77,13 @@ export function Insights() {
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <span className="text-base">{insight.icon}</span>
                     <span className="text-[10px] font-bold uppercase tracking-wider text-zinc-500">{insight.category}</span>
                   </div>
                   <span className={`text-[10px] font-semibold ${conf.cls}`}>{conf.label}</span>
                 </div>
                 <h3 className="text-base font-bold text-white mb-1.5">{insight.title}</h3>
                 <p className="text-sm text-zinc-400 leading-relaxed">{insight.description}</p>
-                <p className="text-[10px] text-zinc-600 mt-3">📊 Based on {insight.sampleSize} data points</p>
+                <p className="text-[10px] text-zinc-600 mt-3">Based on {insight.sampleSize} data points</p>
               </motion.div>
             )
           })}
@@ -89,7 +92,7 @@ export function Insights() {
           {insights.some(i => ['revenge_cost','fomo_cost','stop_moved'].includes(i.id)) && (
             <div className="p-5 rounded-xl border border-accent/20 bg-accent/5 mt-6">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-base">🛡️</span>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-accent">Sentinel</span>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-accent">Trading Guardian</span>
               </div>
               <p className="text-sm text-zinc-400 leading-relaxed">
