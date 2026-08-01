@@ -6,6 +6,7 @@ import { Dashboard } from './screens/Dashboard'
 import { Journal } from './screens/Journal'
 import { Insights } from './screens/Insights'
 import { Stats } from './screens/Stats'
+import { Risk } from './screens/Risk'
 import { Settings } from './screens/Settings'
 import { LogSessionModal } from './screens/LogSession'
 import { EntryDetail } from './screens/EntryDetail'
@@ -20,6 +21,7 @@ export function App() {
       case 'journal': return <Journal />
       case 'insights': return <Insights />
       case 'stats': return <Stats />
+      case 'risk': return <Risk />
       case 'settings': return <Settings />
     }
   }
@@ -34,7 +36,7 @@ export function App() {
         <TitleBar />
         <TabNav />
         <main className="flex-1 overflow-y-auto">
-          <div className="max-w-[900px] mx-auto px-8">
+          <div className={`mx-auto px-8 ${screen === 'risk' ? 'max-w-[1200px]' : 'max-w-[900px]'}`}>
             {renderScreen()}
           </div>
         </main>

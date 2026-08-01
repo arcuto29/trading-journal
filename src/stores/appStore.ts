@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 
-type Screen = 'dashboard' | 'journal' | 'insights' | 'stats' | 'settings'
+type Screen = 'dashboard' | 'journal' | 'insights' | 'stats' | 'risk' | 'settings'
 
 interface AppState {
   screen: Screen
