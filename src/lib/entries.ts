@@ -117,6 +117,47 @@ export async function deleteEntry(id: string): Promise<void> {
   await db.run('DELETE FROM entries WHERE id = ?', id)
 }
 
+export async function updateEntry(id: string, data: Partial<JournalEntry>): Promise<void> {
+  const grade = calculateGrade({
+    followed_plan: data.followed_plan,
+    net_pnl: data.net_pnl,
+    revenge_trade: data.revenge_trade,
+    overtrade: data.overtrade,
+    fomo: data.fomo,
+    moved_stop_loss: data.moved_stop_loss,
+    max_loss: data.max_loss,
+  })
+
+  await db.run(
+    `UPDATE entries SET 
+      trade_count = ?, net_pnl = ?, followed_plan = ?,
+      revenge_trade = ?, overtrade = ?, fomo = ?, moved_stop_loss = ?,
+      best_decision = ?, biggest_mistake = ?, rule_break_trigger = ?, improve_tomorrow = ?,
+      grade = ?, updated_at = datetime('now')
+    WHERE id = ?`,
+    data.trade_count ?? null,
+    data.net_pnl ?? null,
+    data.followed_plan ?? null,
+    data.revenge_trade ?? 0,
+    data.overtrade ?? 0,
+    data.fomo ?? 0,
+    data.moved_stop_loss ?? 0,
+    data.best_decision ?? null,
+    data.biggest_mistake ?? null,
+    data.rule_break_trigger ?? null,
+    data.improve_tomorrow ?? null,
+    grade,
+    id,
+  )
+}
+
+export async function resetAllData(): Promise<void> {
+  await db.run('DELETE FROM entry_tags')
+  await db.run('DELETE FROM screenshots')
+  await db.run('DELETE FROM entries')
+  await db.run('UPDATE streaks SET current_streak = 0, longest_streak = 0, last_entry_date = NULL')
+}
+
 export async function getEntryCount(): Promise<number> {
   const r = await db.get<{ c: number }>('SELECT COUNT(*) as c FROM entries')
   return r?.c ?? 0

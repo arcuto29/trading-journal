@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, getDay, subMonths, addMonths } from 'date-fns'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { motion } from 'framer-motion'
-import { getOverviewStats, getDailyPnL, getGradeDistribution, getWeekdayStats, getCalendarData } from '@/lib/stats'
+import { getOverviewStats, getDailyPnL, getCumulativePnL, getGradeDistribution, getWeekdayStats, getCalendarData } from '@/lib/stats'
 import { gradeColor } from '@/lib/grading'
 import { useAppStore } from '@/stores/appStore'
 import type { DayStat, GradeDistribution, WeekdayStat, Grade } from '@/types'
@@ -18,6 +18,7 @@ export function Stats() {
   const [period, setPeriod] = useState<Period>('30d')
   const [overview, setOverview] = useState<any>(null)
   const [dailyPnL, setDailyPnL] = useState<DayStat[]>([])
+  const [cumPnL, setCumPnL] = useState<{ date: string; cumPnL: number }[]>([])
   const [grades, setGrades] = useState<GradeDistribution[]>([])
   const [weekdays, setWeekdays] = useState<WeekdayStat[]>([])
   const [calMonth, setCalMonth] = useState(new Date())
@@ -28,10 +29,10 @@ export function Stats() {
 
   const load = async () => {
     const days = period === 'week' ? 7 : period === 'month' ? 30 : period === '30d' ? 30 : period === '90d' ? 90 : 365
-    const [o, d, g, w] = await Promise.all([
-      getOverviewStats(period), getDailyPnL(days), getGradeDistribution(), getWeekdayStats()
+    const [o, d, c, g, w] = await Promise.all([
+      getOverviewStats(period), getDailyPnL(days), getCumulativePnL(days), getGradeDistribution(), getWeekdayStats()
     ])
-    setOverview(o); setDailyPnL(d); setGrades(g); setWeekdays(w)
+    setOverview(o); setDailyPnL(d); setCumPnL(c); setGrades(g); setWeekdays(w)
   }
   const loadCal = async () => {
     const data = await getCalendarData(calMonth.getFullYear(), calMonth.getMonth() + 1)
@@ -130,6 +131,46 @@ export function Stats() {
           </div>
         )}
       </div>
+
+      {/* ═══ EQUITY CURVE (cumulative P&L) ═══ */}
+      {cumPnL.length > 0 && (
+        <div className="glass-card p-5 mb-6">
+          <div className="flex items-center justify-between mb-4">
+            <p className="text-[10px] font-semibold uppercase tracking-[2px] text-white/30">Equity Curve</p>
+            <p className={`text-[11px] font-mono font-semibold ${
+              (cumPnL[cumPnL.length - 1]?.cumPnL ?? 0) >= 0 ? 'text-emerald-400' : 'text-red-400'
+            }`}>
+              {(cumPnL[cumPnL.length - 1]?.cumPnL ?? 0) >= 0 ? '+' : ''}${(cumPnL[cumPnL.length - 1]?.cumPnL ?? 0).toFixed(0)}
+            </p>
+          </div>
+          <div className="relative h-[120px]">
+            <svg width="100%" height="100%" viewBox={`0 0 ${cumPnL.length * 10} 100`} preserveAspectRatio="none" className="overflow-visible">
+              {(() => {
+                const values = cumPnL.map(d => d.cumPnL)
+                const max = Math.max(...values, 0)
+                const min = Math.min(...values, 0)
+                const range = max - min || 1
+                const points = values.map((v, i) => {
+                  const x = (i / Math.max(values.length - 1, 1)) * (cumPnL.length * 10)
+                  const y = 90 - ((v - min) / range) * 80
+                  return `${x},${y}`
+                }).join(' ')
+                const isPositive = values[values.length - 1] >= 0
+                return (
+                  <>
+                    {/* Zero line */}
+                    <line x1="0" y1={90 - ((0 - min) / range) * 80} x2={cumPnL.length * 10} y2={90 - ((0 - min) / range) * 80}
+                      stroke="rgba(255,255,255,0.06)" strokeWidth="0.5" strokeDasharray="4,4" />
+                    {/* Line */}
+                    <polyline points={points} fill="none"
+                      stroke={isPositive ? '#10b981' : '#ef4444'} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                  </>
+                )
+              })()}
+            </svg>
+          </div>
+        </div>
+      )}
 
       {/* ═══ TWO COLUMNS: Grade + Weekday ═══ */}
       <div className="grid grid-cols-2 gap-4 mb-6">

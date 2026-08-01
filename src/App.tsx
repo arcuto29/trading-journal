@@ -14,11 +14,34 @@ import { EntryDetail } from './screens/EntryDetail'
 import { AnimatedBackground } from './components/AnimatedBackground'
 
 export function App() {
-  const { screen, showLogSession, selectedEntryId, theme } = useAppStore()
+  const { screen, showLogSession, selectedEntryId, theme, setShowLogSession, setScreen } = useAppStore()
 
   // Apply theme on mount
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme)
+  }, [])
+
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey) {
+        switch (e.key) {
+          case 'n': e.preventDefault(); setShowLogSession(true); break
+          case '1': e.preventDefault(); setScreen('dashboard'); break
+          case '2': e.preventDefault(); setScreen('journal'); break
+          case '3': e.preventDefault(); setScreen('stats'); break
+          case '4': e.preventDefault(); setScreen('risk'); break
+          case '5': e.preventDefault(); setScreen('insights'); break
+          case '6': e.preventDefault(); setScreen('settings'); break
+        }
+      }
+      if (e.key === 'Escape') {
+        setShowLogSession(false)
+        useAppStore.getState().setSelectedEntryId(null)
+      }
+    }
+    window.addEventListener('keydown', handler)
+    return () => window.removeEventListener('keydown', handler)
   }, [])
 
   const renderScreen = () => {
