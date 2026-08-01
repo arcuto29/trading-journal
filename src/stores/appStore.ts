@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 
 type Screen = 'dashboard' | 'journal' | 'insights' | 'stats' | 'risk' | 'settings'
+type Theme = 'horizon' | 'midnight' | 'arctic' | 'ember' | 'phantom' | 'terminal'
 
 interface AppState {
   screen: Screen
@@ -11,6 +12,8 @@ interface AppState {
   setSelectedEntryId: (id: string | null) => void
   refreshKey: number
   refresh: () => void
+  theme: Theme
+  setTheme: (t: Theme) => void
 }
 
 export const useAppStore = create<AppState>((set) => ({
@@ -22,4 +25,10 @@ export const useAppStore = create<AppState>((set) => ({
   setSelectedEntryId: (id) => set({ selectedEntryId: id }),
   refreshKey: 0,
   refresh: () => set((s) => ({ refreshKey: s.refreshKey + 1 })),
+  theme: (localStorage.getItem('rewind-theme') as Theme) || 'horizon',
+  setTheme: (t) => {
+    localStorage.setItem('rewind-theme', t)
+    document.documentElement.setAttribute('data-theme', t)
+    set({ theme: t })
+  },
 }))

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Toaster } from 'react-hot-toast'
 import { useAppStore } from './stores/appStore'
 import { TitleBar } from './components/TitleBar'
@@ -13,7 +14,12 @@ import { EntryDetail } from './screens/EntryDetail'
 import { AnimatedBackground } from './components/AnimatedBackground'
 
 export function App() {
-  const { screen, showLogSession, selectedEntryId } = useAppStore()
+  const { screen, showLogSession, selectedEntryId, theme } = useAppStore()
+
+  // Apply theme on mount
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme)
+  }, [])
 
   const renderScreen = () => {
     switch (screen) {

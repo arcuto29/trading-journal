@@ -25,9 +25,9 @@ export function AnimatedBackground() {
             right: '-10%',
             height: '70%',
             background: `
-              radial-gradient(ellipse 100% 50% at 50% 100%, rgba(14, 165, 233, 0.07) 0%, transparent 70%),
-              radial-gradient(ellipse 70% 35% at 30% 90%, rgba(245, 158, 11, 0.04) 0%, transparent 60%),
-              radial-gradient(ellipse 50% 30% at 75% 95%, rgba(14, 165, 233, 0.035) 0%, transparent 50%)
+              radial-gradient(ellipse 100% 50% at 50% 100%, var(--glow, rgba(14, 165, 233, 0.07)) 0%, transparent 70%),
+              radial-gradient(ellipse 70% 35% at 30% 90%, var(--glow-secondary, rgba(245, 158, 11, 0.04)) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 30% at 75% 95%, var(--glow, rgba(14, 165, 233, 0.035)) 0%, transparent 50%)
             `,
             animation: 'horizon-breathe 10s ease-in-out infinite alternate',
           }}
@@ -41,7 +41,8 @@ export function AnimatedBackground() {
             left: '15%',
             right: '15%',
             height: '1px',
-            background: 'linear-gradient(to right, transparent 0%, rgba(14, 165, 233, 0.12) 50%, transparent 100%)',
+            background: `linear-gradient(to right, transparent 0%, var(--primary, rgba(14, 165, 233, 1)) 50%, transparent 100%)`,
+            opacity: 0.12,
             animation: 'line-pulse 5s ease-in-out infinite',
           }}
         />
@@ -54,7 +55,7 @@ export function AnimatedBackground() {
             right: '-5%',
             width: '40%',
             height: '40%',
-            background: 'radial-gradient(ellipse at center, rgba(245, 158, 11, 0.025) 0%, transparent 70%)',
+            background: `radial-gradient(ellipse at center, var(--glow-secondary, rgba(245, 158, 11, 0.025)) 0%, transparent 70%)`,
             animation: 'horizon-breathe 14s ease-in-out infinite alternate-reverse',
           }}
         />
