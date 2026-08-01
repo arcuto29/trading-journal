@@ -14,7 +14,7 @@ export function Insights() {
   const load = async () => {
     const c = await getEntryCount()
     setCount(c)
-    if (c >= 5) {
+    if (c >= 3) {
       const entries = await getEntries({ limit: 500 })
       setInsights(generateInsights(entries))
     }
@@ -28,7 +28,15 @@ export function Insights() {
     }
   }
 
-  if (count < 5) {
+  const typeColor = (type: string) => {
+    switch (type) {
+      case 'positive': return 'border-l-emerald-500/60'
+      case 'warning': return 'border-l-red-400/60'
+      default: return 'border-l-sky-400/60'
+    }
+  }
+
+  if (count < 3) {
     return (
       <div className="p-6 h-full flex items-center justify-center">
         <div className="text-center max-w-sm">
@@ -73,7 +81,7 @@ export function Insights() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.06 }}
-                className="p-5 rounded-xl border border-white/5 bg-surface-100 hover:border-white/8 transition-colors"
+                className={`p-5 rounded-xl border border-white/5 bg-surface-100 hover:border-white/8 transition-colors border-l-[3px] ${typeColor((insight as any).type || 'neutral')}`}
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
