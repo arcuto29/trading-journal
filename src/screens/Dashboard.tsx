@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { format } from 'date-fns'
-import { Flame, TrendingUp, Target, Activity, Plus } from 'lucide-react'
-import { getEntryByDate, getEntryCount, getStreak } from '@/lib/entries'
+import { TrendingUp, Target, Activity, Plus } from 'lucide-react'
+import { getEntryByDate, getEntryCount } from '@/lib/entries'
 import { getOverviewStats } from '@/lib/stats'
 import { gradeColor } from '@/lib/grading'
 import { useAppStore } from '@/stores/appStore'
@@ -10,7 +10,6 @@ import type { JournalEntry } from '@/types'
 export function Dashboard() {
   const { refreshKey, setShowLogSession } = useAppStore()
   const [todayEntry, setTodayEntry] = useState<JournalEntry | undefined>()
-  const [streak, setStreak] = useState({ current_streak: 0, longest_streak: 0 })
   const [stats, setStats] = useState<any>(null)
   const [entryCount, setEntryCount] = useState(0)
 
@@ -18,11 +17,10 @@ export function Dashboard() {
 
   const load = async () => {
     const today = format(new Date(), 'yyyy-MM-dd')
-    const [entry, s, overview, count] = await Promise.all([
-      getEntryByDate(today), getStreak(), getOverviewStats('week'), getEntryCount(),
+    const [entry, overview, count] = await Promise.all([
+      getEntryByDate(today), getOverviewStats('week'), getEntryCount(),
     ])
     setTodayEntry(entry)
-    if (s) setStreak(s)
     setStats(overview)
     setEntryCount(count)
   }
@@ -38,13 +36,6 @@ export function Dashboard() {
         <h1 className="text-3xl font-bold text-white leading-tight">
           Good {h < 12 ? 'morning' : h < 17 ? 'afternoon' : 'evening'}.
         </h1>
-        {streak.current_streak > 0 && (
-          <div className="flex items-center gap-2 mt-3">
-            <Flame size={13} className="text-amber-400" />
-            <span className="text-sm font-semibold text-amber-400">{streak.current_streak} day streak</span>
-            <span className="text-xs text-white/20 ml-1">Best: {streak.longest_streak}</span>
-          </div>
-        )}
       </div>
 
       {/* Log Session CTA */}
@@ -125,10 +116,10 @@ export function Dashboard() {
             value={entryCount.toString()}
           />
           <StatTile
-            icon={<Flame size={13} />}
-            label="Streak"
-            value={streak.current_streak.toString()}
-            accent
+            icon={<TrendingUp size={13} />}
+            label="Avg P&L"
+            value={stats ? `${(stats.avgPnL ?? 0) >= 0 ? '+' : '-'}$${Math.abs(stats.avgPnL ?? 0).toFixed(0)}` : '—'}
+            positive={stats?.avgPnL >= 0}
           />
         </div>
       </div>
@@ -136,8 +127,8 @@ export function Dashboard() {
   )
 }
 
-function StatTile({ icon, label, value, positive, accent }: {
-  icon: React.ReactNode; label: string; value: string; positive?: boolean; accent?: boolean
+function StatTile({ icon, label, value, positive }: {
+  icon: React.ReactNode; label: string; value: string; positive?: boolean
 }) {
   return (
     <div className="glass-card p-4">
@@ -146,7 +137,6 @@ function StatTile({ icon, label, value, positive, accent }: {
         <span className="text-[9px] font-semibold uppercase tracking-[2px] text-white/25">{label}</span>
       </div>
       <p className={`text-xl stat-value ${
-        accent ? 'text-amber-400' :
         positive === true ? 'stat-win' :
         positive === false ? 'stat-loss' :
         'text-white'
