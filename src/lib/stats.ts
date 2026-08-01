@@ -93,3 +93,13 @@ export async function getCalendarData(year: number, month: number) {
   for (const r of rows) map.set(r.date, { pnl: r.total_pnl ?? 0, grade: null })
   return map
 }
+
+
+export async function getCumulativePnL(days: number = 90): Promise<{ date: string; cumPnL: number }[]> {
+  const daily = await getDailyPnL(days)
+  let running = 0
+  return daily.map(d => {
+    running += d.pnl
+    return { date: d.date, cumPnL: running }
+  })
+}
