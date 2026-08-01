@@ -1,7 +1,7 @@
 {
-  "name": "trading-journal-priisma",
+  "name": "rewind-by-priisma",
   "version": "1.0.0",
-  "description": "Trading Journal by Priisma - Premium desktop trading journal for futures traders",
+  "description": "Rewind by Priisma - Premium desktop trading journal for futures traders",
   "author": "Priisma",
   "license": "MIT",
   "main": "dist-electron/main.js",
@@ -40,8 +40,8 @@
     "vite-plugin-electron": "^0.28.8"
   },
   "build": {
-    "appId": "com.priisma.tradingjournal",
-    "productName": "Trading Journal by Priisma",
+    "appId": "com.priisma.rewind",
+    "productName": "Rewind by Priisma",
     "files": [
       "dist/**/*",
       "dist-electron/**/*"

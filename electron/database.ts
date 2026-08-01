@@ -12,7 +12,7 @@ export function getDb(): Database.Database {
 
 export function initDatabase(): void {
   const userDataPath = app.getPath('userData')
-  const dbPath = path.join(userDataPath, 'trading_journal.db')
+  const dbPath = path.join(userDataPath, 'rewind.db')
   
   // Ensure directory exists
   fs.mkdirSync(path.dirname(dbPath), { recursive: true })

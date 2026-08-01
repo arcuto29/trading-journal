@@ -27,7 +27,7 @@ export async function exportCSV(): Promise<string> {
 export async function exportJSON(): Promise<string> {
   const entries = await getEntries({ limit: 99999 })
   return JSON.stringify({
-    app: 'Trading Journal by Priisma',
+    app: 'Rewind by Priisma',
     version: '1.0.0',
     exportDate: new Date().toISOString(),
     totalEntries: entries.length,

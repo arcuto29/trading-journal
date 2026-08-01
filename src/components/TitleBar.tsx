@@ -7,7 +7,7 @@ export function TitleBar() {
       style={{ WebkitAppRegion: 'drag' } as any}
     >
       <span className="text-[11px] font-semibold text-primary tracking-wider uppercase">
-        Trading Journal <span className="text-zinc-500 ml-1">by Priisma</span>
+        Rewind <span className="text-zinc-500 ml-1">by Priisma</span>
       </span>
       <div className="flex items-center gap-1" style={{ WebkitAppRegion: 'no-drag' } as any}>
         <button

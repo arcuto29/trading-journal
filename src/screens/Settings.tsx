@@ -83,7 +83,7 @@ export function Settings() {
           <div className="flex items-center gap-3 p-3 rounded-lg bg-surface-100 border border-white/5">
             <Info size={14} className="text-zinc-500" />
             <div className="flex-1">
-              <p className="text-sm text-white font-medium">Trading Journal by Priisma</p>
+              <p className="text-sm font-bold text-white font-medium">Rewind by Priisma</p>
               <p className="text-[11px] text-zinc-500">Version 1.0.0</p>
             </div>
           </div>
