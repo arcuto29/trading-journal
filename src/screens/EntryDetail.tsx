@@ -8,9 +8,9 @@ import { useAppStore } from '@/stores/appStore'
 import type { JournalEntry } from '@/types'
 import toast from 'react-hot-toast'
 
-const MOOD = ['😫','😟','😐','🙂','😄']
-const SLEEP = ['😴','🥱','😑','😊','⚡']
-const CONF = ['😰','😕','🤔','💪','🔥']
+const MOOD = ['1', '2', '3', '4', '5']
+const SLEEP = ['1', '2', '3', '4', '5']
+const CONF = ['1', '2', '3', '4', '5']
 
 export function EntryDetail() {
   const { selectedEntryId, setSelectedEntryId, refresh } = useAppStore()
@@ -70,10 +70,10 @@ export function EntryDetail() {
           {(entry.sleep_rating || entry.confidence_rating || entry.has_plan) && (
             <Section title="Pre-Session" color="text-primary">
               <div className="grid grid-cols-3 gap-3">
-                {entry.sleep_rating && <Chip label="Sleep" value={`${SLEEP[entry.sleep_rating-1]} ${entry.sleep_rating}/5`} />}
-                {entry.mood_rating && <Chip label="Mood" value={`${MOOD[entry.mood_rating-1]} ${entry.mood_rating}/5`} />}
-                {entry.confidence_rating && <Chip label="Confidence" value={`${CONF[entry.confidence_rating-1]} ${entry.confidence_rating}/5`} />}
-                {entry.has_plan && <Chip label="Plan" value={entry.has_plan === 'yes' ? '✅ Yes' : entry.has_plan === 'sort-of' ? '🤷 Sort of' : '❌ No'} />}
+                {entry.sleep_rating && <Chip label="Sleep" value={`${entry.sleep_rating}/5`} />}
+                {entry.mood_rating && <Chip label="Mood" value={`${entry.mood_rating}/5`} />}
+                {entry.confidence_rating && <Chip label="Confidence" value={`${entry.confidence_rating}/5`} />}
+                {entry.has_plan && <Chip label="Plan" value={entry.has_plan === 'yes' ? 'Yes' : entry.has_plan === 'sort-of' ? 'Sort of' : 'No'} />}
                 {entry.max_trades && <Chip label="Max Trades" value={String(entry.max_trades)} />}
                 {entry.max_loss && <Chip label="Max Loss" value={`$${entry.max_loss}`} />}
               </div>
@@ -84,10 +84,10 @@ export function EntryDetail() {
           {(entry.revenge_trade || entry.overtrade || entry.fomo || entry.moved_stop_loss) && (
             <Section title="Violations" color="text-loss">
               <div className="flex flex-wrap gap-2">
-                {entry.revenge_trade === 1 && <Badge label="😤 Revenge Trade" color="loss" />}
-                {entry.overtrade === 1 && <Badge label="⚡ Overtraded" color="orange" />}
-                {entry.fomo === 1 && <Badge label="😱 FOMO" color="amber" />}
-                {entry.moved_stop_loss === 1 && <Badge label="🚫 Moved Stop" color="loss" />}
+                {entry.revenge_trade === 1 && <Badge label="Revenge Trade" color="loss" />}
+                {entry.overtrade === 1 && <Badge label="Overtraded" color="orange" />}
+                {entry.fomo === 1 && <Badge label="FOMO" color="amber" />}
+                {entry.moved_stop_loss === 1 && <Badge label="Moved Stop" color="loss" />}
               </div>
             </Section>
           )}
@@ -98,7 +98,7 @@ export function EntryDetail() {
               entry.followed_plan === 'yes' ? 'bg-win/5 border-win/20' :
               entry.followed_plan === 'mostly' ? 'bg-primary/5 border-primary/20' : 'bg-loss/5 border-loss/20'
             }`}>
-              <span className="text-base">{entry.followed_plan === 'yes' ? '✅' : entry.followed_plan === 'mostly' ? '🔶' : '❌'}</span>
+              <span className="text-base">{entry.followed_plan === 'yes' ? '✓' : entry.followed_plan === 'mostly' ? '~' : '✗'}</span>
               <span className={`text-sm font-semibold ${
                 entry.followed_plan === 'yes' ? 'text-win' : entry.followed_plan === 'mostly' ? 'text-primary' : 'text-loss'
               }`}>{entry.followed_plan === 'yes' ? 'Followed Plan' : entry.followed_plan === 'mostly' ? 'Mostly Followed' : 'Did Not Follow Plan'}</span>
@@ -109,10 +109,10 @@ export function EntryDetail() {
           {(entry.best_decision || entry.biggest_mistake || entry.rule_break_trigger || entry.improve_tomorrow) && (
             <Section title="Reflections" color="text-win">
               <div className="space-y-3">
-                {entry.best_decision && <Reflection emoji="🎯" label="Best Decision" text={entry.best_decision} />}
-                {entry.biggest_mistake && <Reflection emoji="⚠️" label="Biggest Mistake" text={entry.biggest_mistake} />}
-                {entry.rule_break_trigger && <Reflection emoji="🔍" label="Rule Break Trigger" text={entry.rule_break_trigger} />}
-                {entry.improve_tomorrow && <Reflection emoji="📈" label="Improve Tomorrow" text={entry.improve_tomorrow} />}
+                {entry.best_decision && <Reflection label="Best Decision" text={entry.best_decision} />}
+                {entry.biggest_mistake && <Reflection label="Biggest Mistake" text={entry.biggest_mistake} />}
+                {entry.rule_break_trigger && <Reflection label="Rule Break Trigger" text={entry.rule_break_trigger} />}
+                {entry.improve_tomorrow && <Reflection label="Tomorrow's Focus" text={entry.improve_tomorrow} />}
               </div>
             </Section>
           )}
@@ -156,11 +156,11 @@ function Badge({ label, color }: { label: string; color: string }) {
   return <span className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${cls}`}>{label}</span>
 }
 
-function Reflection({ emoji, label, text }: { emoji: string; label: string; text: string }) {
+function Reflection({ label, text }: { label: string; text: string }) {
   return (
     <div>
-      <p className="text-[11px] text-zinc-500 font-medium mb-0.5">{emoji} {label}</p>
-      <p className="text-sm text-zinc-200 leading-relaxed pl-5">{text}</p>
+      <p className="text-[11px] text-zinc-500 font-medium mb-0.5">{label}</p>
+      <p className="text-sm text-zinc-200 leading-relaxed pl-0">{text}</p>
     </div>
   )
 }

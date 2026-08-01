@@ -1,11 +1,12 @@
-import { LayoutDashboard, BookOpen, Lightbulb, BarChart3, Settings, Plus } from 'lucide-react'
+import { LayoutDashboard, BookOpen, Lightbulb, BarChart3, Shield, Settings, Plus } from 'lucide-react'
 import { useAppStore } from '@/stores/appStore'
 
 const TABS = [
   { id: 'dashboard' as const, icon: LayoutDashboard, label: 'Today' },
   { id: 'journal' as const, icon: BookOpen, label: 'Journal' },
-  { id: 'insights' as const, icon: Lightbulb, label: 'Insights' },
   { id: 'stats' as const, icon: BarChart3, label: 'Stats' },
+  { id: 'risk' as const, icon: Shield, label: 'Risk' },
+  { id: 'insights' as const, icon: Lightbulb, label: 'Insights' },
   { id: 'settings' as const, icon: Settings, label: 'Settings' },
 ]
 

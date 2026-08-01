@@ -1,4 +1,4 @@
-import { Download, Shield, Info, Zap } from 'lucide-react'
+import { Download, Shield, Info, Zap, Flame, Trophy, FileText } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { getStreak, getEntryCount } from '@/lib/entries'
@@ -6,8 +6,17 @@ import { doExport } from '@/lib/export'
 import { useAppStore } from '@/stores/appStore'
 import toast from 'react-hot-toast'
 
+const THEMES = [
+  { id: 'horizon', name: 'Horizon', desc: 'Sky blue + amber', preview: ['#0ea5e9', '#f59e0b'] },
+  { id: 'midnight', name: 'Midnight', desc: 'Red + blue, pure black', preview: ['#ef4444', '#3b82f6'] },
+  { id: 'arctic', name: 'Arctic', desc: 'Cyan, cold + clinical', preview: ['#22d3ee', '#e2e8f0'] },
+  { id: 'ember', name: 'Ember', desc: 'Orange + gold, aggressive', preview: ['#f97316', '#eab308'] },
+  { id: 'phantom', name: 'Phantom', desc: 'Purple + pink, moody', preview: ['#a855f7', '#ec4899'] },
+  { id: 'terminal', name: 'Terminal', desc: 'Green, hacker mode', preview: ['#22c55e', '#84cc16'] },
+] as const
+
 export function Settings() {
-  const { refreshKey } = useAppStore()
+  const { refreshKey, theme, setTheme } = useAppStore()
   const [streak, setStreak] = useState({ current_streak: 0, longest_streak: 0 })
   const [count, setCount] = useState(0)
 
@@ -30,20 +39,46 @@ export function Settings() {
         className="p-5 rounded-xl border border-white/5 bg-surface-100 mb-5">
         <div className="grid grid-cols-3 gap-4 text-center">
           <div>
-            <p className="text-3xl">🔥</p>
+            <Flame size={20} className="text-amber-400" />
             <p className="text-2xl font-mono font-bold text-white mt-1">{streak.current_streak}</p>
             <p className="text-[10px] text-zinc-500 font-semibold uppercase">Current</p>
           </div>
           <div>
-            <p className="text-3xl">🏆</p>
+            <Trophy size={20} className="text-sky-400" />
             <p className="text-2xl font-mono font-bold text-white mt-1">{streak.longest_streak}</p>
             <p className="text-[10px] text-zinc-500 font-semibold uppercase">Longest</p>
           </div>
           <div>
-            <p className="text-3xl">📝</p>
+            <FileText size={20} className="text-white/40" />
             <p className="text-2xl font-mono font-bold text-white mt-1">{count}</p>
             <p className="text-[10px] text-zinc-500 font-semibold uppercase">Entries</p>
           </div>
+        </div>
+      </motion.div>
+
+      {/* Theme Picker */}
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
+        className="mb-6">
+        <p className="text-[10px] font-semibold uppercase tracking-[2px] text-white/25 mb-3">Theme</p>
+        <div className="grid grid-cols-3 gap-2">
+          {THEMES.map((t) => (
+            <button
+              key={t.id}
+              onClick={() => setTheme(t.id as any)}
+              className={`p-3 rounded-xl border transition-all text-left press-scale ${
+                theme === t.id
+                  ? 'border-[var(--primary)] bg-[var(--primary)]/5'
+                  : 'border-white/[0.04] bg-white/[0.01] hover:border-white/[0.08]'
+              }`}
+            >
+              <div className="flex items-center gap-1.5 mb-2">
+                <div className="w-3 h-3 rounded-full" style={{ background: t.preview[0] }} />
+                <div className="w-3 h-3 rounded-full" style={{ background: t.preview[1] }} />
+              </div>
+              <p className={`text-[11px] font-semibold ${theme === t.id ? 'text-white' : 'text-white/50'}`}>{t.name}</p>
+              <p className="text-[9px] text-white/20 mt-0.5">{t.desc}</p>
+            </button>
+          ))}
         </div>
       </motion.div>
 
@@ -89,7 +124,7 @@ export function Settings() {
           </div>
           <div className="p-3 rounded-lg bg-surface-100 border border-white/5">
             <p className="text-[11px] text-zinc-500 leading-relaxed">
-              🔒 Your data stays on your device. Always. No cloud. No tracking. No account needed. 
+              Your data stays on your device. Always. No cloud. No tracking. No account needed. 
               This app will never collect, transmit, or sell your data.
             </p>
           </div>
