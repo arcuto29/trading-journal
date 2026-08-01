@@ -1,7 +1,7 @@
 import { Toaster } from 'react-hot-toast'
 import { useAppStore } from './stores/appStore'
 import { TitleBar } from './components/TitleBar'
-import { Sidebar } from './components/Sidebar'
+import { TabNav } from './components/TabNav'
 import { Dashboard } from './screens/Dashboard'
 import { Journal } from './screens/Journal'
 import { Insights } from './screens/Insights'
@@ -24,21 +24,36 @@ export function App() {
   }
 
   return (
-    <div className="h-screen flex flex-col bg-surface select-none overflow-hidden">
-      <TitleBar />
-      <div className="flex flex-1 overflow-hidden">
-        <Sidebar />
+    <div className="h-screen flex flex-col select-none overflow-hidden relative">
+      {/* Animated background */}
+      <div className="bg-horizon" />
+      <div className="bg-grain" />
+
+      {/* App content (above background) */}
+      <div className="relative z-10 flex flex-col h-full">
+        <TitleBar />
+        <TabNav />
         <main className="flex-1 overflow-y-auto">
-          {renderScreen()}
+          <div className="max-w-[900px] mx-auto px-8">
+            {renderScreen()}
+          </div>
         </main>
       </div>
 
       {showLogSession && <LogSessionModal />}
       {selectedEntryId && <EntryDetail />}
       <Toaster
-        position="bottom-right"
+        position="bottom-center"
         toastOptions={{
-          style: { background: '#18181f', color: '#e4e4e7', border: '1px solid rgba(255,255,255,0.08)' },
+          style: {
+            background: 'rgba(14, 14, 18, 0.9)',
+            backdropFilter: 'blur(12px)',
+            color: '#fafafa',
+            border: '1px solid rgba(255,255,255,0.08)',
+            borderRadius: '10px',
+            fontSize: '13px',
+            fontWeight: 500,
+          },
         }}
       />
     </div>
