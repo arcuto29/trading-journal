@@ -256,10 +256,10 @@ export function Risk() {
                     <div key={contract.symbol} className="flex items-center justify-between py-1.5">
                       <div className="flex items-center gap-2">
                         <span className="text-[11px] font-mono font-bold text-white/70 w-8">{contract.symbol}</span>
-                        <span className="text-[9px] text-white/20">${contract.ppt}/pt · {dollarRisk}/ct</span>
+                        <span className="text-[9px] text-white/20">${contract.ppt}/pt</span>
                       </div>
                       <span className={`text-[11px] font-mono font-semibold ${tooRisky ? 'text-red-400/60' : 'text-emerald-400/80'}`}>
-                        {tooRisky ? 'Over limit' : `${maxContracts} ct`}
+                        {tooRisky ? 'Over limit' : `${maxContracts} ${maxContracts === 1 ? 'contract' : 'contracts'}`}
                       </span>
                     </div>
                   )
