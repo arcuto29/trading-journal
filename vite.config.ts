@@ -1,37 +1,32 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import electron from 'vite-plugin-electron'
-import renderer from 'vite-plugin-electron-renderer'
+import electron from 'vite-plugin-electron/simple'
 import path from 'path'
 
 export default defineConfig({
   plugins: [
     react(),
-    electron([
-      {
+    electron({
+      main: {
         entry: 'electron/main.ts',
         vite: {
           build: {
             outDir: 'dist-electron',
             rollupOptions: {
-              external: ['better-sqlite3', 'electron-store'],
+              external: ['better-sqlite3'],
             },
           },
         },
       },
-      {
-        entry: 'electron/preload.ts',
-        onstart(args) {
-          args.reload()
-        },
+      preload: {
+        input: 'electron/preload.ts',
         vite: {
           build: {
             outDir: 'dist-electron',
           },
         },
       },
-    ]),
-    renderer(),
+    }),
   ],
   resolve: {
     alias: {
