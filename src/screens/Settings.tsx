@@ -1,7 +1,7 @@
-import { Download, Upload, Shield, Info, Zap, Flame, Trophy, FileText } from 'lucide-react'
+import { Download, Upload, Shield, Info, Zap, Flame, Trophy, FileText, Trash2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { getStreak, getEntryCount } from '@/lib/entries'
+import { getStreak, getEntryCount, resetAllData } from '@/lib/entries'
 import { doExport } from '@/lib/export'
 import { useAppStore } from '@/stores/appStore'
 import { ImportModal } from '@/components/ImportModal'
@@ -17,7 +17,7 @@ const THEMES = [
 ] as const
 
 export function Settings() {
-  const { refreshKey, theme, setTheme } = useAppStore()
+  const { refreshKey, theme, setTheme, refresh } = useAppStore()
   const [streak, setStreak] = useState({ current_streak: 0, longest_streak: 0 })
   const [count, setCount] = useState(0)
   const [showImport, setShowImport] = useState(false)
@@ -135,6 +135,23 @@ export function Settings() {
             </p>
           </div>
         </div>
+      </motion.div>
+
+      {/* Reset */}
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}
+        className="mt-6 mb-8">
+        <button
+          onClick={async () => {
+            if (!confirm('Delete ALL journal data? This cannot be undone.')) return
+            if (!confirm('Are you sure? Every entry, stat, and streak will be permanently erased.')) return
+            await resetAllData()
+            refresh()
+            toast.success('All data cleared')
+          }}
+          className="flex items-center gap-2 px-4 py-2.5 rounded-lg border border-red-500/20 text-sm text-red-400/70 font-medium hover:bg-red-500/5 hover:border-red-500/30 transition-all"
+        >
+          <Trash2 size={14} /> Reset All Data
+        </button>
       </motion.div>
     </div>
   )
