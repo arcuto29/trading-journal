@@ -216,7 +216,7 @@ export function Risk() {
             </div>
           </div>
 
-          {/* Quick Reference */}
+          {/* Quick Reference + Contract Sizing (linked) */}
           <div className="glass-card p-5">
             <h3 className="text-sm font-bold text-white mb-4">Quick Reference</h3>
             <div className="space-y-3">
@@ -231,41 +231,40 @@ export function Risk() {
               <RefRow label="Win Size" value={`$${winSize.toFixed(0)}`} color="text-emerald-400" />
               <RefRow label="Wins Needed" value={winsNeeded.toString()} color="text-white" />
             </div>
-          </div>
 
-          {/* Contract Sizing */}
-          <div className="glass-card p-5">
-            <h3 className="text-sm font-bold text-white mb-3">Contract Sizing</h3>
-            <div className="flex items-center gap-3">
-              <div className="flex-1 flex items-center rounded-md px-3 py-2" style={{ background: 'rgba(255,255,255,0.02)', border: '1px solid rgba(255,255,255,0.06)' }}>
-                <span className="text-xl stat-value text-white">{config.stopLoss}</span>
-              </div>
-              <span className="text-[11px] text-white/30 font-medium">pt SL</span>
-            </div>
-            <div className="mt-3 space-y-1.5">
-              {[
-                { symbol: 'ES', ppt: 50, name: 'E-mini S&P' },
-                { symbol: 'NQ', ppt: 20, name: 'E-mini Nasdaq' },
-                { symbol: 'YM', ppt: 5, name: 'E-mini Dow' },
-                { symbol: 'RTY', ppt: 50, name: 'E-mini Russell' },
-                { symbol: 'CL', ppt: 1000, name: 'Crude Oil' },
-                { symbol: 'GC', ppt: 100, name: 'Gold' },
-              ].map(contract => {
-                const riskPerContract = config.stopLoss * contract.ppt
-                const maxContracts = Math.floor(config.riskPerTrade / riskPerContract)
-                const tooRisky = maxContracts < 1
-                return (
-                  <div key={contract.symbol} className="flex items-center justify-between py-1.5">
-                    <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-mono font-bold text-white/70 w-8">{contract.symbol}</span>
-                      <span className="text-[10px] text-white/25">${contract.ppt}/pt</span>
+            {/* Contract Sizing — directly linked to Stop Loss */}
+            <div className="border-t border-white/[0.04] mt-4 pt-4">
+              <p className="text-[9px] font-semibold uppercase tracking-[2px] text-white/25 mb-3">
+                Contract Sizing @ {config.stopLoss}pt stop
+              </p>
+              <div className="space-y-1.5">
+                {[
+                  { symbol: 'ES', ppt: 50, name: 'E-mini S&P' },
+                  { symbol: 'NQ', ppt: 20, name: 'E-mini Nasdaq' },
+                  { symbol: 'YM', ppt: 5, name: 'E-mini Dow' },
+                  { symbol: 'RTY', ppt: 50, name: 'E-mini Russell' },
+                  { symbol: 'CL', ppt: 1000, name: 'Crude Oil' },
+                  { symbol: 'GC', ppt: 100, name: 'Gold' },
+                  { symbol: 'MES', ppt: 5, name: 'Micro S&P' },
+                  { symbol: 'MNQ', ppt: 2, name: 'Micro Nasdaq' },
+                ].map(contract => {
+                  const riskPerContract = config.stopLoss * contract.ppt
+                  const maxContracts = Math.floor(config.riskPerTrade / riskPerContract)
+                  const tooRisky = maxContracts < 1
+                  const dollarRisk = `$${riskPerContract}`
+                  return (
+                    <div key={contract.symbol} className="flex items-center justify-between py-1.5">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[11px] font-mono font-bold text-white/70 w-8">{contract.symbol}</span>
+                        <span className="text-[9px] text-white/20">${contract.ppt}/pt · {dollarRisk}/ct</span>
+                      </div>
+                      <span className={`text-[11px] font-mono font-semibold ${tooRisky ? 'text-red-400/60' : 'text-emerald-400/80'}`}>
+                        {tooRisky ? 'Over limit' : `${maxContracts} ct`}
+                      </span>
                     </div>
-                    <span className={`text-[11px] font-mono font-semibold ${tooRisky ? 'text-red-400/60' : 'text-white/70'}`}>
-                      {tooRisky ? 'Too risky' : `${maxContracts} ${maxContracts === 1 ? 'contract' : 'contracts'}`}
-                    </span>
-                  </div>
-                )
-              })}
+                  )
+                })}
+              </div>
             </div>
           </div>
         </div>
