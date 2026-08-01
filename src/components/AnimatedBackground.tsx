@@ -35,31 +35,38 @@ export function AnimatedBackground() {
       <style>{`
         .animated-bg {
           position: absolute;
-          inset: -50%;
-          width: 200%;
-          height: 200%;
+          inset: 0;
+          width: 100%;
+          height: 100%;
         }
         .animated-bg-accent {
           position: absolute;
           inset: 0;
+          width: 100%;
+          height: 100%;
         }
 
         /* ═══ HORIZON — Aurora sweep ═══ */
         .animated-bg-horizon {
           background: 
-            radial-gradient(ellipse 80% 50% at 20% 50%, rgba(14, 165, 233, 0.12) 0%, transparent 50%),
-            radial-gradient(ellipse 60% 60% at 80% 30%, rgba(245, 158, 11, 0.08) 0%, transparent 50%),
-            radial-gradient(ellipse 90% 40% at 50% 80%, rgba(14, 165, 233, 0.06) 0%, transparent 50%);
+            radial-gradient(ellipse 80% 60% at 20% 40%, rgba(14, 165, 233, 0.15) 0%, transparent 60%),
+            radial-gradient(ellipse 70% 50% at 80% 60%, rgba(245, 158, 11, 0.1) 0%, transparent 55%),
+            radial-gradient(ellipse 90% 50% at 50% 90%, rgba(14, 165, 233, 0.08) 0%, transparent 60%),
+            radial-gradient(ellipse 60% 40% at 60% 10%, rgba(245, 158, 11, 0.06) 0%, transparent 50%);
           animation: horizon-sweep 20s ease-in-out infinite alternate;
         }
         .animated-bg-accent-horizon {
           background:
-            radial-gradient(2px 2px at 15% 25%, rgba(14, 165, 233, 0.5) 0%, transparent 100%),
-            radial-gradient(2px 2px at 45% 15%, rgba(245, 158, 11, 0.4) 0%, transparent 100%),
-            radial-gradient(1.5px 1.5px at 75% 45%, rgba(14, 165, 233, 0.4) 0%, transparent 100%),
-            radial-gradient(2px 2px at 85% 75%, rgba(245, 158, 11, 0.3) 0%, transparent 100%),
-            radial-gradient(1.5px 1.5px at 25% 65%, rgba(14, 165, 233, 0.3) 0%, transparent 100%),
-            radial-gradient(2px 2px at 55% 85%, rgba(245, 158, 11, 0.4) 0%, transparent 100%);
+            radial-gradient(2px 2px at 10% 15%, rgba(14, 165, 233, 0.6) 0%, transparent 100%),
+            radial-gradient(2px 2px at 30% 45%, rgba(245, 158, 11, 0.5) 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 50% 25%, rgba(14, 165, 233, 0.5) 0%, transparent 100%),
+            radial-gradient(2px 2px at 70% 65%, rgba(245, 158, 11, 0.4) 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 90% 35%, rgba(14, 165, 233, 0.4) 0%, transparent 100%),
+            radial-gradient(2px 2px at 20% 75%, rgba(245, 158, 11, 0.5) 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 60% 85%, rgba(14, 165, 233, 0.3) 0%, transparent 100%),
+            radial-gradient(2px 2px at 80% 10%, rgba(245, 158, 11, 0.4) 0%, transparent 100%),
+            radial-gradient(1.5px 1.5px at 45% 55%, rgba(14, 165, 233, 0.4) 0%, transparent 100%),
+            radial-gradient(2px 2px at 5% 50%, rgba(245, 158, 11, 0.3) 0%, transparent 100%);
           animation: stars-drift 8s ease-in-out infinite alternate;
         }
         @keyframes horizon-sweep {
