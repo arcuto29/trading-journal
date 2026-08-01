@@ -11,7 +11,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   dbGet: (sql: string, ...params: any[]) => ipcRenderer.invoke('db:get', sql, params),
   dbAll: (sql: string, ...params: any[]) => ipcRenderer.invoke('db:all', sql, params),
 
-  // File system
+  // File system (export)
   saveDialog: (options: any) => ipcRenderer.invoke('dialog:save', options),
   writeFile: (path: string, data: string) => ipcRenderer.invoke('fs:write', path, data),
 })

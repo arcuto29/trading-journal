@@ -1,9 +1,10 @@
-import { Download, Shield, Info, Zap, Flame, Trophy, FileText } from 'lucide-react'
+import { Download, Upload, Shield, Info, Zap, Flame, Trophy, FileText } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { getStreak, getEntryCount } from '@/lib/entries'
 import { doExport } from '@/lib/export'
 import { useAppStore } from '@/stores/appStore'
+import { ImportModal } from '@/components/ImportModal'
 import toast from 'react-hot-toast'
 
 const THEMES = [
@@ -19,6 +20,7 @@ export function Settings() {
   const { refreshKey, theme, setTheme } = useAppStore()
   const [streak, setStreak] = useState({ current_streak: 0, longest_streak: 0 })
   const [count, setCount] = useState(0)
+  const [showImport, setShowImport] = useState(false)
 
   useEffect(() => {
     getStreak().then(s => { if (s) setStreak(s) })
@@ -85,8 +87,12 @@ export function Settings() {
       {/* Export */}
       <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
         className="mb-5">
-        <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-3">Export Data</p>
-        <div className="flex gap-3">
+        <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-3">Data</p>
+        <div className="flex gap-3 flex-wrap">
+          <button onClick={() => setShowImport(true)}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-100 border border-white/5 text-sm text-zinc-300 font-medium hover:bg-surface-200 hover:border-white/10 transition-all">
+            <Upload size={14} /> Import CSV
+          </button>
           <button onClick={() => handleExport('csv')}
             className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-100 border border-white/5 text-sm text-zinc-300 font-medium hover:bg-surface-200 hover:border-white/10 transition-all">
             <Download size={14} /> Export CSV
