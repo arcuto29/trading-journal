@@ -15,7 +15,7 @@ function createWindow() {
     minHeight: 600,
     frame: false,
     titleBarStyle: 'hiddenInset',
-    backgroundColor: '#0a0a0f',
+    backgroundColor: '#09090b',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       nodeIntegration: false,
@@ -62,7 +62,7 @@ ipcMain.handle('db:all', (_event, sql: string, params: any[]) => {
   return db.prepare(sql).all(...params)
 })
 
-// Export
+// Export dialog
 ipcMain.handle('dialog:save', async (_event, options: any) => {
   const result = await dialog.showSaveDialog(mainWindow!, options)
   return result
