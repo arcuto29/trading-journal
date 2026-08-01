@@ -1,0 +1,100 @@
+import { Download, Shield, Info, Zap } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
+import { getStreak, getEntryCount } from '@/lib/entries'
+import { doExport } from '@/lib/export'
+import { useAppStore } from '@/stores/appStore'
+import toast from 'react-hot-toast'
+
+export function Settings() {
+  const { refreshKey } = useAppStore()
+  const [streak, setStreak] = useState({ current_streak: 0, longest_streak: 0 })
+  const [count, setCount] = useState(0)
+
+  useEffect(() => {
+    getStreak().then(s => { if (s) setStreak(s) })
+    getEntryCount().then(setCount)
+  }, [refreshKey])
+
+  const handleExport = async (type: 'csv' | 'json') => {
+    const ok = await doExport(type)
+    if (ok) toast.success(`Exported as ${type.toUpperCase()}`)
+  }
+
+  return (
+    <div className="p-6 overflow-y-auto h-full max-w-2xl">
+      <h1 className="text-xl font-bold text-white mb-6">Settings</h1>
+
+      {/* Streak Card */}
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+        className="p-5 rounded-xl border border-white/5 bg-surface-100 mb-5">
+        <div className="grid grid-cols-3 gap-4 text-center">
+          <div>
+            <p className="text-3xl">🔥</p>
+            <p className="text-2xl font-mono font-bold text-white mt-1">{streak.current_streak}</p>
+            <p className="text-[10px] text-zinc-500 font-semibold uppercase">Current</p>
+          </div>
+          <div>
+            <p className="text-3xl">🏆</p>
+            <p className="text-2xl font-mono font-bold text-white mt-1">{streak.longest_streak}</p>
+            <p className="text-[10px] text-zinc-500 font-semibold uppercase">Longest</p>
+          </div>
+          <div>
+            <p className="text-3xl">📝</p>
+            <p className="text-2xl font-mono font-bold text-white mt-1">{count}</p>
+            <p className="text-[10px] text-zinc-500 font-semibold uppercase">Entries</p>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Export */}
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }}
+        className="mb-5">
+        <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-3">Export Data</p>
+        <div className="flex gap-3">
+          <button onClick={() => handleExport('csv')}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-100 border border-white/5 text-sm text-zinc-300 font-medium hover:bg-surface-200 hover:border-white/10 transition-all">
+            <Download size={14} /> Export CSV
+          </button>
+          <button onClick={() => handleExport('json')}
+            className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-surface-100 border border-white/5 text-sm text-zinc-300 font-medium hover:bg-surface-200 hover:border-white/10 transition-all">
+            <Download size={14} /> Export JSON
+          </button>
+        </div>
+      </motion.div>
+
+      {/* Trading Guardian */}
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}
+        className="p-4 rounded-xl border border-accent/20 bg-accent/5 mb-5 cursor-pointer hover:border-accent/30 transition-colors">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-lg bg-accent/20 flex items-center justify-center"><Shield size={18} className="text-accent" /></div>
+          <div className="flex-1">
+            <p className="text-sm font-bold text-white">Connect Trading Guardian</p>
+            <p className="text-[11px] text-zinc-500">Auto-fill entries from your desktop discipline app</p>
+          </div>
+          <Zap size={14} className="text-accent" />
+        </div>
+      </motion.div>
+
+      {/* About */}
+      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 }}>
+        <p className="text-[10px] text-zinc-500 font-bold uppercase tracking-wider mb-3">About</p>
+        <div className="space-y-2">
+          <div className="flex items-center gap-3 p-3 rounded-lg bg-surface-100 border border-white/5">
+            <Info size={14} className="text-zinc-500" />
+            <div className="flex-1">
+              <p className="text-sm text-white font-medium">Trading Journal by Priisma</p>
+              <p className="text-[11px] text-zinc-500">Version 1.0.0</p>
+            </div>
+          </div>
+          <div className="p-3 rounded-lg bg-surface-100 border border-white/5">
+            <p className="text-[11px] text-zinc-500 leading-relaxed">
+              🔒 Your data stays on your device. Always. No cloud. No tracking. No account needed. 
+              This app will never collect, transmit, or sell your data.
+            </p>
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  )
+}
